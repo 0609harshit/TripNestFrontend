@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Compass } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import Alert from "../components/common/Alert";
+import "./Auth.css";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -41,26 +42,14 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="container" style={{ padding: "60px 0" }}>
-      <div className="form-card" style={{ maxWidth: "480px" }}>
-        <div style={{ textAlign: "center", marginBottom: "24px" }}>
-          <div
-            style={{
-              width: 50,
-              height: 50,
-              borderRadius: "50%",
-              background: "#FFF0F2",
-              color: "var(--primary)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "0 auto 12px"
-            }}
-          >
+    <div className="container auth-container">
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="auth-brand-icon">
             <Compass size={28} />
           </div>
-          <h1 className="form-title" style={{ marginBottom: "6px" }}>Create an account</h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.92rem" }}>
+          <h1 className="auth-title">Create an account</h1>
+          <p className="auth-subtitle">
             Join Airbnb to book unique homes and host travelers
           </p>
         </div>
@@ -114,9 +103,9 @@ const RegisterPage = () => {
           </button>
         </form>
 
-        <div style={{ marginTop: "24px", textAlign: "center", fontSize: "0.9rem" }}>
-          <span style={{ color: "var(--text-muted)" }}>Already have an account? </span>
-          <Link to="/login" style={{ fontWeight: 600, textDecoration: "underline" }}>
+        <div className="auth-switch-text">
+          <span>Already have an account? </span>
+          <Link to="/login" className="auth-switch-link">
             Log in
           </Link>
         </div>

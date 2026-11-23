@@ -5,6 +5,7 @@ import ListingCard from "../components/listings/ListingCard";
 import ListingFilter from "../components/listings/ListingFilter";
 import Spinner from "../components/common/Spinner";
 import Alert from "../components/common/Alert";
+import "./HomePage.css";
 
 const HomePage = () => {
   const [listings, setListings] = useState([]);
@@ -34,7 +35,7 @@ const HomePage = () => {
     loadListings();
   }, [searchQuery]);
 
-  // Filter listings based on active category (e.g. matching keywords in title or description)
+  // Filter listings based on active category
   const filteredListings = listings.filter((item) => {
     if (activeCategory === "all") return true;
     const text = `${item.title} ${item.description} ${item.location}`.toLowerCase();
@@ -59,7 +60,7 @@ const HomePage = () => {
   });
 
   return (
-    <div className="container">
+    <div className="home-container">
       {/* Category Pills Bar */}
       <ListingFilter
         activeCategory={activeCategory}
@@ -69,7 +70,7 @@ const HomePage = () => {
       {error && <Alert type="error" message={error} />}
 
       {searchQuery && (
-        <div style={{ marginTop: "16px", fontSize: "0.95rem", color: "var(--text-muted)" }}>
+        <div className="home-search-results-info">
           Showing results for: <strong>"{searchQuery}"</strong> ({filteredListings.length} places)
         </div>
       )}
@@ -77,17 +78,11 @@ const HomePage = () => {
       {loading ? (
         <Spinner message="Discovering unique stays around the world..." />
       ) : filteredListings.length === 0 ? (
-        <div
-          style={{
-            textAlign: "center",
-            padding: "80px 20px",
-            color: "var(--text-muted)"
-          }}
-        >
-          <h3 style={{ fontSize: "1.4rem", color: "var(--text-main)", marginBottom: "8px" }}>
+        <div className="home-empty-state">
+          <h3 className="home-empty-title">
             No listings found
           </h3>
-          <p>Try adjusting your search criteria or explore other categories.</p>
+          <p className="home-empty-subtitle">Try adjusting your search criteria or explore other categories.</p>
         </div>
       ) : (
         <div className="listings-grid">

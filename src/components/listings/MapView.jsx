@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { MapPin, Navigation } from "lucide-react";
+import "./MapView.css";
 
 const MapView = ({ coordinates = [77.209, 28.6139], location, country }) => {
   const mapContainerRef = useRef(null);
@@ -8,10 +9,8 @@ const MapView = ({ coordinates = [77.209, 28.6139], location, country }) => {
   const [lng, lat] = coordinates && coordinates.length === 2 ? coordinates : [77.209, 28.6139];
 
   useEffect(() => {
-    // Check if Mapbox GL JS is loaded globally or if token exists
     if (!mapboxToken || !mapContainerRef.current) return;
 
-    // Load mapbox script dynamically if token is supplied
     const loadMap = async () => {
       try {
         if (!window.mapboxgl) {
@@ -53,62 +52,25 @@ const MapView = ({ coordinates = [77.209, 28.6139], location, country }) => {
   }, [lng, lat, mapboxToken]);
 
   return (
-    <div style={{ marginTop: "32px", borderTop: "1px solid var(--border-color)", paddingTop: "32px" }}>
-      <h3 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "8px" }}>
+    <div className="map-view-section">
+      <h3 className="map-view-title">
         Where you'll be
       </h3>
-      <p style={{ color: "var(--text-muted)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "6px" }}>
+      <p className="map-view-location">
         <MapPin size={18} color="var(--primary)" />
         {location}, {country}
       </p>
 
       {mapboxToken ? (
-        <div
-          ref={mapContainerRef}
-          style={{
-            width: "100%",
-            height: "400px",
-            borderRadius: "var(--radius-lg)",
-            overflow: "hidden",
-            boxShadow: "var(--shadow-sm)"
-          }}
-        />
+        <div ref={mapContainerRef} className="map-view-container" />
       ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "300px",
-            background: "linear-gradient(135deg, #e3f2fd, #f5f5f5)",
-            borderRadius: "var(--radius-lg)",
-            border: "1px solid var(--border-color)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "12px",
-            color: "var(--text-main)",
-            padding: "20px",
-            textAlign: "center"
-          }}
-        >
-          <div
-            style={{
-              width: "56px",
-              height: "56px",
-              borderRadius: "50%",
-              background: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "var(--shadow-md)",
-              color: "var(--primary)"
-            }}
-          >
+        <div className="map-view-fallback">
+          <div className="map-view-fallback-icon">
             <Navigation size={28} />
           </div>
           <div>
-            <h4 style={{ fontWeight: 600, fontSize: "1.1rem" }}>{location}, {country}</h4>
-            <p style={{ fontSize: "0.88rem", color: "var(--text-muted)" }}>
+            <h4 className="map-view-fallback-city">{location}, {country}</h4>
+            <p className="map-view-fallback-coords">
               Coordinates: {lat.toFixed(4)}° N, {lng.toFixed(4)}° E
             </p>
           </div>
@@ -116,18 +78,7 @@ const MapView = ({ coordinates = [77.209, 28.6139], location, country }) => {
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location}, ${country}`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              marginTop: "8px",
-              padding: "8px 18px",
-              background: "#ffffff",
-              border: "1px solid var(--border-dark)",
-              borderRadius: "var(--radius-full)",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px"
-            }}
+            className="map-view-fallback-link"
           >
             Open in Google Maps
           </a>

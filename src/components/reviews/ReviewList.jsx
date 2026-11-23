@@ -1,7 +1,8 @@
 import React from "react";
-import { Star, Trash2, User } from "lucide-react";
+import { Star, Trash2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { deleteReview } from "../../services/reviewService";
+import "./ReviewList.css";
 
 const ReviewList = ({ reviews = [], listingId, listingOwnerId, onReviewDeleted }) => {
   const { user } = useAuth();
@@ -21,7 +22,7 @@ const ReviewList = ({ reviews = [], listingId, listingOwnerId, onReviewDeleted }
 
   if (!reviews || reviews.length === 0) {
     return (
-      <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", margin: "16px 0" }}>
+      <p className="reviews-empty-text">
         No reviews yet. Be the first to share your thoughts on this place!
       </p>
     );
@@ -51,25 +52,12 @@ const ReviewList = ({ reviews = [], listingId, listingOwnerId, onReviewDeleted }
           <div key={rev._id} className="review-card">
             <div className="review-author-row">
               <div className="review-author-info">
-                <div
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: "50%",
-                    background: "var(--bg-light)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: 700,
-                    fontSize: "0.85rem",
-                    color: "var(--text-main)"
-                  }}
-                >
+                <div className="review-avatar-circle">
                   {authorName.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <h5 style={{ fontWeight: 600, fontSize: "0.95rem" }}>{authorName}</h5>
-                  <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                  <h5 className="review-author-name">{authorName}</h5>
+                  <span className="review-date">
                     {formattedDate}
                   </span>
                 </div>
@@ -79,12 +67,9 @@ const ReviewList = ({ reviews = [], listingId, listingOwnerId, onReviewDeleted }
                 <button
                   type="button"
                   onClick={() => handleDelete(rev._id)}
-                  style={{
-                    color: "var(--text-muted)",
-                    padding: "6px",
-                    borderRadius: "4px"
-                  }}
+                  className="review-delete-btn"
                   title="Delete review"
+                  aria-label="Delete review"
                 >
                   <Trash2 size={16} />
                 </button>
@@ -102,7 +87,7 @@ const ReviewList = ({ reviews = [], listingId, listingOwnerId, onReviewDeleted }
               ))}
             </div>
 
-            <p style={{ fontSize: "0.92rem", lineHeight: 1.5, color: "#333" }}>
+            <p className="review-comment-text">
               {rev.comment}
             </p>
           </div>

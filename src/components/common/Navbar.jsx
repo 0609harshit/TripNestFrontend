@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Compass, Search, Menu, User, PlusCircle, LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import "./Navbar.css";
 
 const Navbar = ({ onSearch }) => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -65,7 +66,7 @@ const Navbar = ({ onSearch }) => {
           </Link>
 
           {/* User Menu Dropdown */}
-          <div style={{ position: "relative" }} ref={dropdownRef}>
+          <div className="nav-user-container" ref={dropdownRef}>
             <button
               className="user-menu-btn"
               onClick={() => setDropdownOpen((prev) => !prev)}
@@ -87,16 +88,16 @@ const Navbar = ({ onSearch }) => {
               <div className="menu-dropdown">
                 {isAuthenticated ? (
                   <>
-                    <div style={{ padding: "12px 18px", borderBottom: "1px solid var(--border-color)" }}>
-                      <p style={{ fontWeight: 600, fontSize: "0.95rem" }}>{user.username}</p>
-                      <p style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>{user.email}</p>
+                    <div className="menu-dropdown-header">
+                      <p className="menu-dropdown-user">{user.username}</p>
+                      <p className="menu-dropdown-email">{user.email}</p>
                     </div>
                     <Link to="/listings/new" onClick={() => setDropdownOpen(false)}>
                       <PlusCircle size={16} />
                       Create New Listing
                     </Link>
                     <div className="menu-divider" />
-                    <button onClick={handleLogout} style={{ color: "#d32f2f" }}>
+                    <button onClick={handleLogout} className="menu-dropdown-logout">
                       <LogOut size={16} />
                       Log out
                     </button>

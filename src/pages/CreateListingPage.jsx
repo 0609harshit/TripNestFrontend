@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Upload, ArrowLeft, Image as ImageIcon } from "lucide-react";
+import { Upload, ArrowLeft } from "lucide-react";
 import { createListing } from "../services/listingService";
 import Alert from "../components/common/Alert";
+import "./ListingForm.css";
 
 const CreateListingPage = () => {
   const navigate = useNavigate();
@@ -65,24 +66,14 @@ const CreateListingPage = () => {
   };
 
   return (
-    <div className="container" style={{ padding: "40px 0" }}>
-      <Link
-        to="/"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "6px",
-          color: "var(--text-muted)",
-          marginBottom: "24px",
-          fontSize: "0.9rem"
-        }}
-      >
+    <div className="container listing-form-container">
+      <Link to="/" className="listing-form-back-link">
         <ArrowLeft size={16} /> Back to explore
       </Link>
 
       <div className="form-card">
         <h1 className="form-title">Airbnb your home</h1>
-        <p style={{ textAlign: "center", color: "var(--text-muted)", marginBottom: "28px", fontSize: "0.95rem" }}>
+        <p className="form-subtitle">
           Tell us about your space to start welcoming travelers.
         </p>
 
@@ -118,38 +109,23 @@ const CreateListingPage = () => {
           {/* Image Upload / URL */}
           <div className="form-group">
             <label className="form-label">Listing Photo</label>
-            <div
-              style={{
-                border: "2px dashed var(--border-dark)",
-                borderRadius: "var(--radius-md)",
-                padding: "24px",
-                textAlign: "center",
-                background: "var(--bg-light)",
-                position: "relative",
-                cursor: "pointer"
-              }}
-            >
+            <div className="upload-dropzone">
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleFileChange}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  opacity: 0,
-                  cursor: "pointer"
-                }}
+                className="upload-file-input"
               />
-              <Upload size={32} color="var(--primary)" style={{ margin: "0 auto 8px" }} />
-              <p style={{ fontWeight: 600, fontSize: "0.92rem" }}>
+              <Upload size={32} color="var(--primary)" className="upload-icon" />
+              <p className="upload-title">
                 {selectedFile ? selectedFile.name : "Click or drag to upload a high-res photo"}
               </p>
-              <p style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+              <p className="upload-subtitle">
                 PNG, JPG, or WEBP (Max 5MB)
               </p>
             </div>
 
-            <p style={{ textAlign: "center", fontSize: "0.85rem", color: "var(--text-muted)", margin: "8px 0" }}>
+            <p className="upload-divider-text">
               — OR enter direct image URL —
             </p>
             <input
@@ -162,14 +138,14 @@ const CreateListingPage = () => {
             />
 
             {previewUrl && (
-              <div style={{ marginTop: "12px", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "180px" }}>
-                <img src={previewUrl} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div className="image-preview-wrapper">
+                <img src={previewUrl} alt="Preview" className="image-preview-img" />
               </div>
             )}
           </div>
 
           {/* Price, Location, Country */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div className="form-grid-row">
             <div className="form-group">
               <label className="form-label">Price per night (₹)</label>
               <input

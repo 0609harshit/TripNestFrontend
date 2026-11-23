@@ -4,6 +4,7 @@ import { ArrowLeft, Upload } from "lucide-react";
 import { fetchListingById, updateListing } from "../services/listingService";
 import Spinner from "../components/common/Spinner";
 import Alert from "../components/common/Alert";
+import "./ListingForm.css";
 
 const EditListingPage = () => {
   const { id } = useParams();
@@ -97,18 +98,8 @@ const EditListingPage = () => {
   }
 
   return (
-    <div className="container" style={{ padding: "40px 0" }}>
-      <Link
-        to={`/listings/${id}`}
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "6px",
-          color: "var(--text-muted)",
-          marginBottom: "24px",
-          fontSize: "0.9rem"
-        }}
-      >
+    <div className="container listing-form-container">
+      <Link to={`/listings/${id}`} className="listing-form-back-link">
         <ArrowLeft size={16} /> Cancel and return to listing
       </Link>
 
@@ -144,35 +135,20 @@ const EditListingPage = () => {
 
           <div className="form-group">
             <label className="form-label">Change Image (Optional)</label>
-            <div
-              style={{
-                border: "2px dashed var(--border-dark)",
-                borderRadius: "var(--radius-md)",
-                padding: "20px",
-                textAlign: "center",
-                background: "var(--bg-light)",
-                position: "relative",
-                cursor: "pointer"
-              }}
-            >
+            <div className="upload-dropzone">
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleFileChange}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  opacity: 0,
-                  cursor: "pointer"
-                }}
+                className="upload-file-input"
               />
-              <Upload size={28} color="var(--primary)" style={{ margin: "0 auto 6px" }} />
-              <p style={{ fontWeight: 600, fontSize: "0.88rem" }}>
+              <Upload size={28} color="var(--primary)" className="upload-icon" />
+              <p className="upload-title">
                 {selectedFile ? selectedFile.name : "Upload new image"}
               </p>
             </div>
 
-            <p style={{ textAlign: "center", fontSize: "0.82rem", color: "var(--text-muted)", margin: "6px 0" }}>
+            <p className="upload-divider-text">
               — OR edit image URL —
             </p>
             <input
@@ -184,13 +160,13 @@ const EditListingPage = () => {
             />
 
             {previewUrl && (
-              <div style={{ marginTop: "12px", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "160px" }}>
-                <img src={previewUrl} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div className="image-preview-wrapper">
+                <img src={previewUrl} alt="Preview" className="image-preview-img" />
               </div>
             )}
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div className="form-grid-row">
             <div className="form-group">
               <label className="form-label">Price per night (₹)</label>
               <input
@@ -229,21 +205,14 @@ const EditListingPage = () => {
             />
           </div>
 
-          <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
+          <div className="form-actions-row">
             <button type="submit" className="btn-submit" disabled={updating}>
               {updating ? "Saving Changes..." : "Save Changes"}
             </button>
             <button
               type="button"
               onClick={() => navigate(`/listings/${id}`)}
-              style={{
-                width: "40%",
-                padding: "14px",
-                border: "1px solid var(--border-dark)",
-                borderRadius: "var(--radius-sm)",
-                fontWeight: 600,
-                marginTop: "10px"
-              }}
+              className="btn-cancel"
             >
               Cancel
             </button>

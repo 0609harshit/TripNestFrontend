@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Star, Heart } from "lucide-react";
+import "./ListingCard.css";
 
 const ListingCard = ({ listing }) => {
   const imageUrl =
@@ -31,13 +32,7 @@ const ListingCard = ({ listing }) => {
             e.preventDefault();
             e.stopPropagation();
           }}
-          style={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            color: "white",
-            filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))"
-          }}
+          className="listing-card-favorite-btn"
           aria-label="Save listing"
         >
           <Heart size={22} fill="rgba(0,0,0,0.3)" stroke="white" strokeWidth={2} />

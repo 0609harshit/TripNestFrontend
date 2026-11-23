@@ -9,6 +9,7 @@ import {
   Anchor,
   Sparkles
 } from "lucide-react";
+import "./ListingFilter.css";
 
 const categories = [
   { id: "all", label: "All Listings", icon: Sparkles },
@@ -29,14 +30,15 @@ const ListingFilter = ({ activeCategory, onSelectCategory }) => {
         const isActive = activeCategory === cat.id;
 
         return (
-          <div
+          <button
+            type="button"
             key={cat.id}
             className={`category-pill ${isActive ? "active" : ""}`}
             onClick={() => onSelectCategory(cat.id)}
           >
             <IconComponent size={24} strokeWidth={isActive ? 2.2 : 1.8} />
             <span>{cat.label}</span>
-          </div>
+          </button>
         );
       })}
     </div>

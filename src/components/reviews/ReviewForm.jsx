@@ -4,6 +4,7 @@ import { Star, Send } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { createReview } from "../../services/reviewService";
 import Alert from "../common/Alert";
+import "./ReviewForm.css";
 
 const ReviewForm = ({ listingId, onReviewAdded }) => {
   const { isAuthenticated } = useAuth();
@@ -16,30 +17,11 @@ const ReviewForm = ({ listingId, onReviewAdded }) => {
 
   if (!isAuthenticated) {
     return (
-      <div
-        style={{
-          padding: "20px",
-          background: "var(--bg-light)",
-          borderRadius: "var(--radius-md)",
-          textAlign: "center",
-          marginBottom: "28px"
-        }}
-      >
-        <p style={{ marginBottom: "10px", color: "var(--text-muted)" }}>
+      <div className="review-guest-prompt">
+        <p className="review-guest-prompt-text">
           Want to share your experience?
         </p>
-        <Link
-          to="/login"
-          style={{
-            display: "inline-block",
-            padding: "8px 20px",
-            background: "var(--text-main)",
-            color: "white",
-            borderRadius: "var(--radius-sm)",
-            fontSize: "0.9rem",
-            fontWeight: 600
-          }}
-        >
+        <Link to="/login" className="review-guest-prompt-btn">
           Log in to leave a review
         </Link>
       </div>
@@ -71,16 +53,8 @@ const ReviewForm = ({ listingId, onReviewAdded }) => {
   };
 
   return (
-    <div
-      style={{
-        padding: "24px",
-        border: "1px solid var(--border-color)",
-        borderRadius: "var(--radius-md)",
-        marginBottom: "32px",
-        background: "#ffffff"
-      }}
-    >
-      <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "16px" }}>
+    <div className="review-form-card">
+      <h4 className="review-form-title">
         Leave a Review
       </h4>
 
@@ -88,19 +62,20 @@ const ReviewForm = ({ listingId, onReviewAdded }) => {
       {success && <Alert type="success" message={success} onClose={() => setSuccess("")} />}
 
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "16px" }}>
-          <label style={{ display: "block", fontSize: "0.88rem", fontWeight: 600, marginBottom: "8px" }}>
+        <div className="review-form-group">
+          <label className="review-form-label">
             Rating
           </label>
-          <div style={{ display: "flex", gap: "6px" }}>
+          <div className="review-stars-selector">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 type="button"
                 key={star}
+                className="review-star-btn"
                 onClick={() => setRating(star)}
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
-                style={{ padding: "4px" }}
+                aria-label={`Rate ${star} star`}
               >
                 <Star
                   size={24}
@@ -110,14 +85,14 @@ const ReviewForm = ({ listingId, onReviewAdded }) => {
                 />
               </button>
             ))}
-            <span style={{ marginLeft: "8px", fontSize: "0.9rem", fontWeight: 600, alignSelf: "center" }}>
+            <span className="review-rating-label">
               {hoverRating || rating} / 5
             </span>
           </div>
         </div>
 
-        <div style={{ marginBottom: "16px" }}>
-          <label style={{ display: "block", fontSize: "0.88rem", fontWeight: 600, marginBottom: "8px" }}>
+        <div className="review-form-group">
+          <label className="review-form-label">
             Comment
           </label>
           <textarea
@@ -133,17 +108,7 @@ const ReviewForm = ({ listingId, onReviewAdded }) => {
         <button
           type="submit"
           disabled={loading}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            padding: "10px 20px",
-            background: "var(--text-main)",
-            color: "white",
-            borderRadius: "var(--radius-sm)",
-            fontWeight: 600,
-            fontSize: "0.9rem"
-          }}
+          className="review-submit-btn"
         >
           <Send size={16} />
           {loading ? "Submitting..." : "Submit Review"}
