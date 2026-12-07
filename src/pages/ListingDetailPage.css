@@ -74,7 +74,7 @@
 
 .detail-hero-image-wrapper {
   width: 100%;
-  height: 480px;
+  height: 380px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 32px;
@@ -84,7 +84,7 @@
 .detail-hero-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
 }
 
 .detail-layout {
