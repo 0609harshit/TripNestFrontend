@@ -1,4 +1,4 @@
-# Airbnb Clone - React Frontend
+# TripNest - React Frontend
 
 A modern, responsive Single Page Application (SPA) frontend for an Airbnb clone built with **React**, **Vite**, **React Router v6**, and modern CSS.
 
@@ -33,12 +33,12 @@ A modern, responsive Single Page Application (SPA) frontend for an Airbnb clone 
 ## Directory Structure
 
 ```
-airbnb-frontend/
+tripNest-frontend/
 ├── public/
 ├── src/
 │   ├── components/
 │   │   ├── common/
-│   │   │   ├── Navbar.jsx          # Airbnb navbar with search & profile menu
+│   │   │   ├── Navbar.jsx          # TripNest navbar with search & profile menu
 │   │   │   ├── Footer.jsx          # Professional footer
 │   │   │   ├── ProtectedRoute.jsx  # Route guard for authenticated users
 │   │   │   ├── Spinner.jsx         # Loading spinner
@@ -80,11 +80,11 @@ airbnb-frontend/
 
 ### 1. Prerequisites
 - **Node.js** v18+ (tested on Node v24)
-- **AirBnb-Backend** running on port 5000 (or your chosen backend port)
+- **TripNest-Backend** running on port 5000 (or your chosen backend port)
 
 ### 2. Installation
 ```bash
-cd airbnb-frontend
+cd tripNest-frontend
 npm install
 ```
 
