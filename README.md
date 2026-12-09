@@ -1,6 +1,7 @@
 # TripNest - React Frontend
 
-A modern, responsive Single Page Application (SPA) frontend for an Airbnb clone built with **React**, **Vite**, **React Router v6**, and modern CSS.
+A modern, responsive Single Page Application (SPA) frontend for TripNest built with 
+**React**, **Vite**, **React Router v6**, and modern CSS.
 
 ---
 
