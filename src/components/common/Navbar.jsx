@@ -43,7 +43,7 @@ const Navbar = ({ onSearch }) => {
         {/* Brand Logo */}
         <Link to="/" className="brand">
           <Compass strokeWidth={2.4} />
-          <span>airbnb</span>
+          <span>TripNest</span>
         </Link>
 
         {/* Global Search Bar */}
@@ -62,7 +62,7 @@ const Navbar = ({ onSearch }) => {
         {/* Right Navigation Actions */}
         <div className="nav-actions">
           <Link to="/listings/new" className="nav-btn-host">
-            Airbnb your home
+            TripNest your home
           </Link>
 
           {/* User Menu Dropdown */}
@@ -112,7 +112,7 @@ const Navbar = ({ onSearch }) => {
                     </Link>
                     <div className="menu-divider" />
                     <Link to="/listings/new" onClick={() => setDropdownOpen(false)}>
-                      Airbnb your home
+                      TripNest your home
                     </Link>
                   </>
                 )}
